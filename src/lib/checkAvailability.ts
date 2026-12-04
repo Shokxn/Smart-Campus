@@ -36,11 +36,10 @@ export function checkAvailability(
   }
 
   // AC2: reject bookings longer than 120 minutes (exactly 120 is allowed)
-  const duration = end - start;
-  if (duration > MAX_DURATION) {
+  if (end - start > MAX_DURATION) {
     return {
       available: false,
-      reason: `Requested duration is ${duration} minutes, which exceeds the ${MAX_DURATION}-minute (2-hour) maximum by ${duration - MAX_DURATION} minute(s). Please shorten the booking to ${MAX_DURATION} minutes or less.`,
+      reason: `Booking length is ${end - start} minutes. Maximum allowed is ${MAX_DURATION} minutes.`,
     };
   }
 
